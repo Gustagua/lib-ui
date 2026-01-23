@@ -8,6 +8,7 @@ export 'adaptive_card.dart';
 export 'empty_state.dart';
 export 'estado_chip.dart';
 export 'estado_piscina_selector.dart';
+export 'filter_button.dart';
 export 'gustagua_logo.dart';
 export 'image_carousel.dart';
 export 'loading_indicator.dart';
