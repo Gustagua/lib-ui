@@ -12,5 +12,6 @@ export 'filter_button.dart';
 export 'gustagua_logo.dart';
 export 'image_carousel.dart';
 export 'loading_indicator.dart';
+export 'medicion_chip.dart';
 export 'medicion_input.dart';
 export 'sort_button.dart';
