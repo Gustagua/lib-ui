@@ -29,7 +29,7 @@ class GustaguaTheme {
           onPrimary: Colors.white,
           secondary: GustaguaColors.accentBlue,
         ),
-        appBarTheme: AppBarTheme(
+        appBarTheme: const AppBarTheme(
           backgroundColor: GustaguaColors.primaryDarkCyan,
           foregroundColor: Colors.white,
           elevation: 2,

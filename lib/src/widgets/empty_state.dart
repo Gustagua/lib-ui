@@ -6,12 +6,6 @@ import 'package:flutter/material.dart';
 
 /// Widget para mostrar estados vacíos con ícono, mensaje y acción opcional
 class EmptyState extends StatelessWidget {
-  final IconData icon;
-  final String title;
-  final String? subtitle;
-  final String? actionLabel;
-  final VoidCallback? onAction;
-  final double iconSize;
 
   const EmptyState({
     super.key,
@@ -52,6 +46,12 @@ class EmptyState extends StatelessWidget {
     this.onAction,
   })  : icon = Icons.inbox_outlined,
         iconSize = 64;
+  final IconData icon;
+  final String title;
+  final String? subtitle;
+  final String? actionLabel;
+  final VoidCallback? onAction;
+  final double iconSize;
 
   @override
   Widget build(BuildContext context) {

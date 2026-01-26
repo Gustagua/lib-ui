@@ -7,10 +7,6 @@ import '../theme/colors.dart';
 
 /// Indicador de carga circular
 class LoadingIndicator extends StatelessWidget {
-  final double size;
-  final double strokeWidth;
-  final Color? color;
-  final String? message;
 
   const LoadingIndicator({
     super.key,
@@ -35,6 +31,10 @@ class LoadingIndicator extends StatelessWidget {
     this.message,
   })  : size = 60,
         strokeWidth = 4;
+  final double size;
+  final double strokeWidth;
+  final Color? color;
+  final String? message;
 
   @override
   Widget build(BuildContext context) {
@@ -71,10 +71,6 @@ class LoadingIndicator extends StatelessWidget {
 
 /// Overlay de carga para cubrir contenido
 class LoadingOverlay extends StatelessWidget {
-  final bool isLoading;
-  final Widget child;
-  final String? message;
-  final Color? barrierColor;
 
   const LoadingOverlay({
     super.key,
@@ -83,6 +79,10 @@ class LoadingOverlay extends StatelessWidget {
     this.message,
     this.barrierColor,
   });
+  final bool isLoading;
+  final Widget child;
+  final String? message;
+  final Color? barrierColor;
 
   @override
   Widget build(BuildContext context) {

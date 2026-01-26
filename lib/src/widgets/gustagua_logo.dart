@@ -13,9 +13,6 @@ enum LogoVariant { full, mark }
 /// - `full`: Logo completo con texto (logo_light.png / logo_dark.png)
 /// - `mark`: Solo el isotipo "g+" (mark_light.png / mark_dark.png)
 class GustaguaLogo extends StatelessWidget {
-  final LogoVariant variant;
-  final double? size;
-  final bool? forceDark;
 
   const GustaguaLogo({
     super.key,
@@ -37,6 +34,9 @@ class GustaguaLogo extends StatelessWidget {
     this.size,
     this.forceDark,
   }) : variant = LogoVariant.mark;
+  final LogoVariant variant;
+  final double? size;
+  final bool? forceDark;
 
   @override
   Widget build(BuildContext context) {

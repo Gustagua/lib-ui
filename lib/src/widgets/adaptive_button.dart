@@ -9,12 +9,6 @@ enum AdaptiveButtonType { primary, secondary, outline, text }
 
 /// Botón adaptativo que ajusta su estilo según el tema activo
 class AdaptiveButton extends StatelessWidget {
-  final String text;
-  final VoidCallback? onPressed;
-  final AdaptiveButtonType type;
-  final IconData? icon;
-  final bool isLoading;
-  final double? width;
 
   const AdaptiveButton({
     super.key,
@@ -25,6 +19,12 @@ class AdaptiveButton extends StatelessWidget {
     this.isLoading = false,
     this.width,
   });
+  final String text;
+  final VoidCallback? onPressed;
+  final AdaptiveButtonType type;
+  final IconData? icon;
+  final bool isLoading;
+  final double? width;
 
   @override
   Widget build(BuildContext context) {

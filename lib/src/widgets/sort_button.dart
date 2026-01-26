@@ -7,11 +7,6 @@ import 'package:flutter/material.dart';
 /// Opción de ordenamiento genérica para SortButton.
 /// Nombrada SortButtonOption para evitar conflicto con SortOption de gustagua_core.
 class SortButtonOption<T> {
-  final T value;
-  final String label;
-  final String shortLabel;
-  final IconData icon;
-  final bool isAscending;
 
   const SortButtonOption({
     required this.value,
@@ -20,14 +15,15 @@ class SortButtonOption<T> {
     required this.icon,
     required this.isAscending,
   });
+  final T value;
+  final String label;
+  final String shortLabel;
+  final IconData icon;
+  final bool isAscending;
 }
 
 /// Botón de ordenamiento reutilizable
 class SortButton<T> extends StatelessWidget {
-  final SortButtonOption<T> currentSort;
-  final List<SortButtonOption<T>> options;
-  final Function(SortButtonOption<T>) onSortChanged;
-  final String? modalTitle;
 
   const SortButton({
     super.key,
@@ -36,6 +32,10 @@ class SortButton<T> extends StatelessWidget {
     required this.onSortChanged,
     this.modalTitle,
   });
+  final SortButtonOption<T> currentSort;
+  final List<SortButtonOption<T>> options;
+  final Function(SortButtonOption<T>) onSortChanged;
+  final String? modalTitle;
 
   @override
   Widget build(BuildContext context) {

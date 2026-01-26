@@ -6,10 +6,6 @@ import 'package:flutter/material.dart';
 
 /// Carrusel de imágenes con navegación y paginación
 class ImageCarousel extends StatefulWidget {
-  final List<ImageProvider> images;
-  final double height;
-  final Function(int index)? onImageTap;
-  final BoxFit fit;
 
   const ImageCarousel({
     super.key,
@@ -35,6 +31,10 @@ class ImageCarousel extends StatefulWidget {
       fit: fit,
     );
   }
+  final List<ImageProvider> images;
+  final double height;
+  final Function(int index)? onImageTap;
+  final BoxFit fit;
 
   @override
   State<ImageCarousel> createState() => _ImageCarouselState();
@@ -188,10 +188,10 @@ class _ImageCarouselState extends State<ImageCarousel> {
 }
 
 class _NavArrow extends StatelessWidget {
-  final IconData icon;
-  final VoidCallback onPressed;
 
   const _NavArrow({required this.icon, required this.onPressed});
+  final IconData icon;
+  final VoidCallback onPressed;
 
   @override
   Widget build(BuildContext context) {

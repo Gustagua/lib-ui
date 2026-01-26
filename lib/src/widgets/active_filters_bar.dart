@@ -6,10 +6,6 @@ import 'package:flutter/material.dart';
 
 /// Modelo genérico para filtros activos
 class ActiveFilterItem {
-  final String id;
-  final String label;
-  final IconData? icon;
-  final dynamic value;
 
   const ActiveFilterItem({
     required this.id,
@@ -17,14 +13,14 @@ class ActiveFilterItem {
     this.icon,
     this.value,
   });
+  final String id;
+  final String label;
+  final IconData? icon;
+  final dynamic value;
 }
 
 /// Barra de filtros activos reutilizable
 class ActiveFiltersBar extends StatelessWidget {
-  final List<ActiveFilterItem> activeFilters;
-  final Function(ActiveFilterItem) onRemoveFilter;
-  final VoidCallback onClearAll;
-  final String? title;
 
   const ActiveFiltersBar({
     super.key,
@@ -33,6 +29,10 @@ class ActiveFiltersBar extends StatelessWidget {
     required this.onClearAll,
     this.title,
   });
+  final List<ActiveFilterItem> activeFilters;
+  final Function(ActiveFilterItem) onRemoveFilter;
+  final VoidCallback onClearAll;
+  final String? title;
 
   @override
   Widget build(BuildContext context) {

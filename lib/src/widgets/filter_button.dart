@@ -6,11 +6,6 @@ import 'package:flutter/material.dart';
 
 /// Grupo de filtros disponibles
 class FilterGroup {
-  final String id;
-  final String label;
-  final IconData icon;
-  final List<FilterItem> options;
-  final bool allowMultiple;
 
   const FilterGroup({
     required this.id,
@@ -19,15 +14,15 @@ class FilterGroup {
     required this.options,
     this.allowMultiple = false,
   });
+  final String id;
+  final String label;
+  final IconData icon;
+  final List<FilterItem> options;
+  final bool allowMultiple;
 }
 
 /// Item individual de filtro
 class FilterItem {
-  final String id;
-  final String label;
-  final IconData? icon;
-  final dynamic value;
-  final Map<String, dynamic>? metadata;
 
   const FilterItem({
     required this.id,
@@ -36,17 +31,22 @@ class FilterItem {
     required this.value,
     this.metadata,
   });
+  final String id;
+  final String label;
+  final IconData? icon;
+  final dynamic value;
+  final Map<String, dynamic>? metadata;
 }
 
 /// Filtro seleccionado activo
 class SelectedFilter {
-  final String groupId;
-  final FilterItem item;
 
   const SelectedFilter({
     required this.groupId,
     required this.item,
   });
+  final String groupId;
+  final FilterItem item;
 
   @override
   bool operator ==(Object other) =>
@@ -65,13 +65,6 @@ typedef OnFiltersChanged = void Function(List<SelectedFilter> filters);
 
 /// Botón de filtros con modal
 class FilterButton extends StatelessWidget {
-  final List<FilterGroup> filterGroups;
-  final List<SelectedFilter> selectedFilters;
-  final OnFiltersChanged onFiltersChanged;
-  final String? buttonLabel;
-  final String? modalTitle;
-  final Widget Function(FilterGroup group, BuildContext context)?
-      customGroupBuilder;
 
   const FilterButton({
     super.key,
@@ -82,6 +75,13 @@ class FilterButton extends StatelessWidget {
     this.modalTitle,
     this.customGroupBuilder,
   });
+  final List<FilterGroup> filterGroups;
+  final List<SelectedFilter> selectedFilters;
+  final OnFiltersChanged onFiltersChanged;
+  final String? buttonLabel;
+  final String? modalTitle;
+  final Widget Function(FilterGroup group, BuildContext context)?
+      customGroupBuilder;
 
   @override
   Widget build(BuildContext context) {
@@ -173,12 +173,6 @@ class FilterButton extends StatelessWidget {
 
 /// Modal de filtros
 class _FilterModal extends StatefulWidget {
-  final List<FilterGroup> filterGroups;
-  final List<SelectedFilter> selectedFilters;
-  final OnFiltersChanged onFiltersChanged;
-  final String title;
-  final Widget Function(FilterGroup group, BuildContext context)?
-      customGroupBuilder;
 
   const _FilterModal({
     required this.filterGroups,
@@ -187,6 +181,12 @@ class _FilterModal extends StatefulWidget {
     required this.title,
     this.customGroupBuilder,
   });
+  final List<FilterGroup> filterGroups;
+  final List<SelectedFilter> selectedFilters;
+  final OnFiltersChanged onFiltersChanged;
+  final String title;
+  final Widget Function(FilterGroup group, BuildContext context)?
+      customGroupBuilder;
 
   @override
   State<_FilterModal> createState() => _FilterModalState();

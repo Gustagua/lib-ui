@@ -7,11 +7,6 @@ import '../theme/colors.dart';
 
 /// Widget para mostrar estados con diferentes representaciones visuales
 class EstadoChip extends StatelessWidget {
-  final int? estado;
-  final bool useDropdown;
-  final Function(int?)? onChanged;
-  final List<String>? customLabels;
-  final List<Color>? customColors;
 
   const EstadoChip({
     super.key,
@@ -21,6 +16,11 @@ class EstadoChip extends StatelessWidget {
     this.customLabels,
     this.customColors,
   });
+  final int? estado;
+  final bool useDropdown;
+  final Function(int?)? onChanged;
+  final List<String>? customLabels;
+  final List<Color>? customColors;
 
   List<String> get _labels =>
       customLabels ??
@@ -84,11 +84,6 @@ class EstadoChip extends StatelessWidget {
 
 /// Widget selector de estado con chips seleccionables
 class EstadoSelector extends StatelessWidget {
-  final int? estado;
-  final Function(int?)? onChanged;
-  final String? label;
-  final List<String>? customLabels;
-  final List<Color>? customColors;
 
   const EstadoSelector({
     super.key,
@@ -98,6 +93,11 @@ class EstadoSelector extends StatelessWidget {
     this.customLabels,
     this.customColors,
   });
+  final int? estado;
+  final Function(int?)? onChanged;
+  final String? label;
+  final List<String>? customLabels;
+  final List<Color>? customColors;
 
   List<String> get _labels =>
       customLabels ??

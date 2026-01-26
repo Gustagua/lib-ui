@@ -6,12 +6,6 @@ import 'package:flutter/material.dart';
 
 /// Card adaptativa que ajusta su estilo según el tema activo
 class AdaptiveCard extends StatelessWidget {
-  final Widget child;
-  final EdgeInsetsGeometry? padding;
-  final EdgeInsetsGeometry? margin;
-  final VoidCallback? onTap;
-  final double? elevation;
-  final Color? color;
 
   const AdaptiveCard({
     super.key,
@@ -22,6 +16,12 @@ class AdaptiveCard extends StatelessWidget {
     this.elevation,
     this.color,
   });
+  final Widget child;
+  final EdgeInsetsGeometry? padding;
+  final EdgeInsetsGeometry? margin;
+  final VoidCallback? onTap;
+  final double? elevation;
+  final Color? color;
 
   @override
   Widget build(BuildContext context) {
