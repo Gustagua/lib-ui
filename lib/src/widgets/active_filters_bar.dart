@@ -1,42 +1,57 @@
 // lib/src/widgets/active_filters_bar.dart
 //
 // Barra horizontal con chips de filtros activos
+// Usa SelectedFilter de filter_button.dart (que usa modelos de gustagua_core)
 
 import 'package:flutter/material.dart';
+import 'package:gustagua_core/gustagua_core.dart';
 
-/// Modelo genérico para filtros activos
-class ActiveFilterItem {
+import 'filter_button.dart';
 
-  const ActiveFilterItem({
-    required this.id,
-    required this.label,
-    this.icon,
-    this.value,
-  });
-  final String id;
-  final String label;
-  final IconData? icon;
-  final dynamic value;
-}
-
-/// Barra de filtros activos reutilizable
+/// Barra de filtros activos reutilizable.
+///
+/// Muestra los filtros seleccionados como chips removibles.
+///
+/// Ejemplo de uso:
+/// ```dart
+/// ActiveFiltersBar(
+///   selectedFilters: _selectedFilters,
+///   onRemoveFilter: (filter) {
+///     setState(() => _selectedFilters.remove(filter));
+///   },
+///   onClearAll: () {
+///     setState(() => _selectedFilters.clear());
+///   },
+/// )
+/// ```
 class ActiveFiltersBar extends StatelessWidget {
-
   const ActiveFiltersBar({
     super.key,
-    required this.activeFilters,
+    required this.selectedFilters,
     required this.onRemoveFilter,
     required this.onClearAll,
     this.title,
+    this.showTypeIcon = true,
   });
-  final List<ActiveFilterItem> activeFilters;
-  final Function(ActiveFilterItem) onRemoveFilter;
+
+  /// Lista de filtros activos.
+  final List<SelectedFilter> selectedFilters;
+
+  /// Callback al remover un filtro.
+  final void Function(SelectedFilter) onRemoveFilter;
+
+  /// Callback al limpiar todos los filtros.
   final VoidCallback onClearAll;
+
+  /// Título opcional (por defecto: 'Filtros aplicados').
   final String? title;
+
+  /// Si mostrar el ícono del tipo de filtro en cada chip.
+  final bool showTypeIcon;
 
   @override
   Widget build(BuildContext context) {
-    if (activeFilters.isEmpty) return const SizedBox.shrink();
+    if (selectedFilters.isEmpty) return const SizedBox.shrink();
 
     final theme = Theme.of(context);
 
@@ -50,13 +65,13 @@ class ActiveFiltersBar extends StatelessWidget {
               Icon(
                 Icons.filter_list,
                 size: 16,
-                color: theme.colorScheme.onSurface.withOpacity(0.7),
+                color: theme.colorScheme.onSurface.withValues(alpha: 0.7),
               ),
               const SizedBox(width: 6),
               Text(
                 title ?? 'Filtros aplicados',
                 style: theme.textTheme.bodySmall?.copyWith(
-                  color: theme.colorScheme.onSurface.withOpacity(0.7),
+                  color: theme.colorScheme.onSurface.withValues(alpha: 0.7),
                   fontWeight: FontWeight.w500,
                 ),
               ),
@@ -83,7 +98,7 @@ class ActiveFiltersBar extends StatelessWidget {
           Wrap(
             spacing: 8,
             runSpacing: 6,
-            children: activeFilters
+            children: selectedFilters
                 .map((filter) => _buildFilterChip(filter, theme))
                 .toList(),
           ),
@@ -92,21 +107,23 @@ class ActiveFiltersBar extends StatelessWidget {
     );
   }
 
-  Widget _buildFilterChip(ActiveFilterItem filter, ThemeData theme) {
+  Widget _buildFilterChip(SelectedFilter filter, ThemeData theme) {
+    final icon = filter.option.icon ?? _defaultIconForType(filter.type);
+    
     return FilterChip(
       label: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          if (filter.icon != null) ...[
+          if (showTypeIcon) ...[
             Icon(
-              filter.icon!,
+              icon,
               size: 14,
               color: theme.colorScheme.onPrimary,
             ),
             const SizedBox(width: 6),
           ],
           Text(
-            filter.label,
+            filter.option.label,
             style: TextStyle(
               color: theme.colorScheme.onPrimary,
               fontSize: 13,
@@ -132,5 +149,19 @@ class ActiveFiltersBar extends StatelessWidget {
         borderRadius: BorderRadius.circular(16),
       ),
     );
+  }
+
+  IconData _defaultIconForType(FilterType type) {
+    return switch (type) {
+      FilterType.estado => Icons.star_outline,
+      FilterType.ph => Icons.science_outlined,
+      FilterType.cloro => Icons.water_drop_outlined,
+      FilterType.sal => Icons.grain,
+      FilterType.fecha => Icons.calendar_today_outlined,
+      FilterType.revision => Icons.verified_outlined,
+      FilterType.piletero => Icons.person_outline,
+      FilterType.hotel => Icons.business_outlined,
+      FilterType.productos => Icons.inventory_2_outlined,
+    };
   }
 }

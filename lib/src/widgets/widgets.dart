@@ -14,4 +14,5 @@ export 'image_carousel.dart';
 export 'loading_indicator.dart';
 export 'medicion_chip.dart';
 export 'medicion_input.dart';
+export 'productos_usados_widgets.dart';
 export 'sort_button.dart';
