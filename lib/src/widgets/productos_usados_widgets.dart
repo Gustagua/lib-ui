@@ -299,7 +299,7 @@ class _ReporteItemTile extends StatelessWidget {
                 borderRadius: BorderRadius.circular(4),
               ),
               child: Text(
-                '${item.cantidadUsada!.toStringAsFixed(1)}',
+                item.cantidadUsada!.toStringAsFixed(1),
                 style: theme.textTheme.bodySmall?.copyWith(
                   fontWeight: FontWeight.w600,
                   color: GustaguaColors.primaryCyan,
