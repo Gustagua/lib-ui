@@ -45,7 +45,7 @@ class SortButton<T> extends StatelessWidget {
       icon: Icon(
         Icons.swap_vert,
         size: 18,
-        color: theme.colorScheme.onSurface.withOpacity(0.7),
+        color: theme.colorScheme.onSurface.withValues(alpha: 0.7),
       ),
       label: Row(
         mainAxisSize: MainAxisSize.min,
@@ -53,7 +53,7 @@ class SortButton<T> extends StatelessWidget {
           Text(
             currentSort.shortLabel,
             style: TextStyle(
-              color: theme.colorScheme.onSurface.withOpacity(0.8),
+              color: theme.colorScheme.onSurface.withValues(alpha: 0.8),
               fontSize: 14,
               fontWeight: FontWeight.w500,
             ),
@@ -62,7 +62,7 @@ class SortButton<T> extends StatelessWidget {
           Icon(
             currentSort.icon,
             size: 14,
-            color: theme.colorScheme.onSurface.withOpacity(0.6),
+            color: theme.colorScheme.onSurface.withValues(alpha: 0.6),
           ),
         ],
       ),
@@ -71,7 +71,7 @@ class SortButton<T> extends StatelessWidget {
         minimumSize: Size.zero,
         tapTargetSize: MaterialTapTargetSize.shrinkWrap,
         side: BorderSide(
-          color: theme.colorScheme.outline.withOpacity(0.5),
+          color: theme.colorScheme.outline.withValues(alpha: 0.5),
         ),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(20),
@@ -138,7 +138,7 @@ class SortButton<T> extends StatelessWidget {
               size: 20,
               color: isSelected
                   ? theme.colorScheme.primary
-                  : theme.colorScheme.onSurface.withOpacity(0.6),
+                  : theme.colorScheme.onSurface.withValues(alpha: 0.6),
             ),
             const SizedBox(width: 12),
             Expanded(

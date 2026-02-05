@@ -1,71 +1,110 @@
 // lib/src/widgets/filter_button.dart
 //
 // Botón para abrir filtros con modal
+// Usa los modelos de gustagua_core para consistencia
 
 import 'package:flutter/material.dart';
+import 'package:gustagua_core/gustagua_core.dart';
 
-/// Grupo de filtros disponibles
+/// Grupo de filtros disponibles.
+///
+/// Agrupa opciones de filtro por tipo (estado, fecha, hotel, etc).
 class FilterGroup {
-
   const FilterGroup({
-    required this.id,
-    required this.label,
-    required this.icon,
+    required this.type,
     required this.options,
     this.allowMultiple = false,
+    this.customLabel,
+    this.customIcon,
   });
-  final String id;
-  final String label;
-  final IconData icon;
-  final List<FilterItem> options;
+
+  /// Tipo de filtro (determina label e icono por defecto).
+  final FilterType type;
+
+  /// Opciones disponibles en este grupo.
+  final List<FilterOption> options;
+
+  /// Si permite selección múltiple.
   final bool allowMultiple;
+
+  /// Label personalizado (si no, usa FilterType.label).
+  final String? customLabel;
+
+  /// Icono personalizado (si no, usa icono por defecto del tipo).
+  final IconData? customIcon;
+
+  /// Label a mostrar.
+  String get label => customLabel ?? type.label;
+
+  /// Icono a mostrar.
+  IconData get icon => customIcon ?? _defaultIconForType(type);
+
+  /// ID del grupo (basado en el tipo).
+  String get id => type.name;
+
+  static IconData _defaultIconForType(FilterType type) {
+    return switch (type) {
+      FilterType.estado => Icons.star_outline,
+      FilterType.ph => Icons.science_outlined,
+      FilterType.cloro => Icons.water_drop_outlined,
+      FilterType.sal => Icons.grain,
+      FilterType.fecha => Icons.calendar_today_outlined,
+      FilterType.revision => Icons.verified_outlined,
+      FilterType.piletero => Icons.person_outline,
+      FilterType.hotel => Icons.business_outlined,
+      FilterType.productos => Icons.inventory_2_outlined,
+    };
+  }
 }
 
-/// Item individual de filtro
-class FilterItem {
-
-  const FilterItem({
-    required this.id,
-    required this.label,
-    this.icon,
-    required this.value,
-    this.metadata,
-  });
-  final String id;
-  final String label;
-  final IconData? icon;
-  final dynamic value;
-  final Map<String, dynamic>? metadata;
-}
-
-/// Filtro seleccionado activo
+/// Filtro seleccionado activo.
 class SelectedFilter {
-
   const SelectedFilter({
-    required this.groupId,
-    required this.item,
+    required this.type,
+    required this.option,
   });
-  final String groupId;
-  final FilterItem item;
+
+  /// Tipo de filtro.
+  final FilterType type;
+
+  /// Opción seleccionada.
+  final FilterOption option;
 
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
       other is SelectedFilter &&
           runtimeType == other.runtimeType &&
-          groupId == other.groupId &&
-          item.id == other.item.id;
+          type == other.type &&
+          option.id == other.option.id;
 
   @override
-  int get hashCode => Object.hash(groupId, item.id);
+  int get hashCode => Object.hash(type, option.id);
 }
 
-/// Callback cuando cambian los filtros seleccionados
+/// Callback cuando cambian los filtros seleccionados.
 typedef OnFiltersChanged = void Function(List<SelectedFilter> filters);
 
-/// Botón de filtros con modal
+/// Botón de filtros con modal.
+///
+/// Ejemplo de uso:
+/// ```dart
+/// FilterButton(
+///   filterGroups: [
+///     FilterGroup(
+///       type: FilterType.estado,
+///       options: FilterOptions.estado,
+///     ),
+///     FilterGroup(
+///       type: FilterType.hotel,
+///       options: hotelOptions, // Cargados dinámicamente
+///     ),
+///   ],
+///   selectedFilters: _selectedFilters,
+///   onFiltersChanged: (filters) => setState(() => _selectedFilters = filters),
+/// )
+/// ```
 class FilterButton extends StatelessWidget {
-
   const FilterButton({
     super.key,
     required this.filterGroups,
@@ -75,6 +114,7 @@ class FilterButton extends StatelessWidget {
     this.modalTitle,
     this.customGroupBuilder,
   });
+
   final List<FilterGroup> filterGroups;
   final List<SelectedFilter> selectedFilters;
   final OnFiltersChanged onFiltersChanged;
@@ -171,9 +211,8 @@ class FilterButton extends StatelessWidget {
   }
 }
 
-/// Modal de filtros
+/// Modal de filtros.
 class _FilterModal extends StatefulWidget {
-
   const _FilterModal({
     required this.filterGroups,
     required this.selectedFilters,
@@ -181,6 +220,7 @@ class _FilterModal extends StatefulWidget {
     required this.title,
     this.customGroupBuilder,
   });
+
   final List<FilterGroup> filterGroups;
   final List<SelectedFilter> selectedFilters;
   final OnFiltersChanged onFiltersChanged;
@@ -323,7 +363,7 @@ class _FilterModalState extends State<_FilterModal> {
           runSpacing: 8,
           children: group.options.map((option) {
             final isSelected = _tempSelection.any(
-              (s) => s.groupId == group.id && s.item.id == option.id,
+              (s) => s.type == group.type && s.option.id == option.id,
             );
 
             return FilterChip(
@@ -344,15 +384,15 @@ class _FilterModalState extends State<_FilterModal> {
                   if (selected) {
                     // Si no permite múltiples, remover otros del mismo grupo
                     if (!group.allowMultiple) {
-                      _tempSelection.removeWhere((s) => s.groupId == group.id);
+                      _tempSelection.removeWhere((s) => s.type == group.type);
                     }
                     _tempSelection.add(SelectedFilter(
-                      groupId: group.id,
-                      item: option,
+                      type: group.type,
+                      option: option,
                     ));
                   } else {
                     _tempSelection.removeWhere(
-                      (s) => s.groupId == group.id && s.item.id == option.id,
+                      (s) => s.type == group.type && s.option.id == option.id,
                     );
                   }
                 });
