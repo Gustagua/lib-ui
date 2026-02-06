@@ -8,7 +8,7 @@ import '../theme/spacing.dart';
 ///
 /// Usado en:
 /// - GPG-Mobile: Formulario de reporte (con opción de eliminar)
-/// - VPG-Web: Detalle de reporte (solo lectura o editable)
+/// - GPG-Web: Detalle de reporte (solo lectura o editable)
 ///
 /// Para personalizar el comportamiento de eliminación, usa [onRemove].
 /// Si [onRemove] es null, no se muestra el botón de eliminar.
@@ -218,7 +218,7 @@ class ProductosUsadosCard extends StatelessWidget {
 
 /// Widget para mostrar productos en modo solo lectura (detalle de reporte).
 ///
-/// Usado en VPG-Web para mostrar los productos de un reporte guardado.
+/// Usado en GPG-Web para mostrar los productos de un reporte guardado.
 /// Convierte [ReporteItem] a formato visual usando los snapshots.
 class ProductosReporteList extends StatelessWidget {
   const ProductosReporteList({
