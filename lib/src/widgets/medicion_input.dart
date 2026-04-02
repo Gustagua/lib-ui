@@ -231,7 +231,7 @@ class MedicionNumericaInput extends StatelessWidget {
               keyboardType:
                   const TextInputType.numberWithOptions(decimal: true),
               inputFormatters: [
-                FilteringTextInputFormatter.allow(RegExp(r'^\d*\.?\d{0,2}')),
+                DecimalInputFormatter(),
               ],
               decoration: InputDecoration(
                 hintText: _getHintText(),
@@ -245,7 +245,8 @@ class MedicionNumericaInput extends StatelessWidget {
                 suffixText: unidad,
               ),
               onChanged: (text) {
-                final parsed = double.tryParse(text);
+                final normalized = text.replaceAll(',', '.');
+                final parsed = double.tryParse(normalized);
                 onChanged?.call(parsed);
               },
             ),
@@ -388,6 +389,50 @@ class MedicionEnumInput extends StatelessWidget {
             ? '${word[0].toUpperCase()}${word.substring(1).toLowerCase()}'
             : '')
         .join(' ');
+  }
+}
+
+/// Formateador para entradas decimales compatibles con Supabase.
+///
+/// - Convierte comas a puntos (teclados español/europeo)
+/// - Impide múltiples puntos decimales (ej. 0.0.0)
+/// - Limita a [decimalPlaces] decimales (por defecto 2)
+class DecimalInputFormatter extends TextInputFormatter {
+  DecimalInputFormatter({this.decimalPlaces = 2});
+
+  final int decimalPlaces;
+
+  @override
+  TextEditingValue formatEditUpdate(
+    TextEditingValue oldValue,
+    TextEditingValue newValue,
+  ) {
+    // Reemplazar coma por punto
+    var text = newValue.text.replaceAll(',', '.');
+
+    // Si ya hay un punto y se intenta agregar otro, rechazar
+    if ('.'.allMatches(text).length > 1) {
+      return oldValue;
+    }
+
+    // Validar formato: dígitos opcionales, un punto opcional, hasta N decimales
+    final regex = RegExp('^\\d*\\.?\\d{0,$decimalPlaces}\$');
+    if (!regex.hasMatch(text)) {
+      return oldValue;
+    }
+
+    // Calcular posición del cursor tras reemplazo de coma→punto
+    var offset = newValue.selection.baseOffset;
+    final commasBefore = newValue.text.substring(0, offset).split(',').length - 1;
+    if (commasBefore > 0) {
+      // Mantener la misma posición lógica
+      offset = offset.clamp(0, text.length);
+    }
+
+    return TextEditingValue(
+      text: text,
+      selection: TextSelection.collapsed(offset: offset.clamp(0, text.length)),
+    );
   }
 }
 
