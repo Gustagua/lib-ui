@@ -11,6 +11,11 @@ class GustaguaColors {
   // === Colores principales ===
   static const Color primaryCyan = Color(0xFF00ACC1);
   static const Color primaryDarkCyan = Color(0xFF00838F);
+
+  /// Un punto más oscuro que [primaryDarkCyan], mismo tono: texto de botones de
+  /// texto en tema claro con contraste AA (4,5:1) sobre fondos de diálogos y
+  /// bottom sheets, donde [primaryDarkCyan] llega a 3,7:1 y 4,1:1.
+  static const Color primaryTextCyan = Color(0xFF006B75);
   static const Color accentBlue = Color(0xFF0277BD);
   static const Color brandTeal = Color(0xFF0EA5A6);
 
