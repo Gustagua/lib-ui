@@ -28,6 +28,11 @@ jobs:
     timeout-minutes: 30
     container:
       image: ghcr.io/cirruslabs/flutter:3.35.7
+      # Las libs se resuelven desde la copia local (solo lectura) que mantiene infra en el host del runner.
+      env:
+        GIT_CONFIG_SYSTEM: /gustagua-libs/gitconfig
+      volumes:
+        - /datos/gustagua-libs:/gustagua-libs:ro
     steps:
       - name: Checkout del PR
         env:
