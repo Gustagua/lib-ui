@@ -30,11 +30,14 @@ docker compose -f compose.dev.yml run --rm flutter ./bin/check.sh   # pub get + 
 
 `gustagua_ui` depende de `gustagua_core` y se declara en `pubspec.yaml` con `url: https://github.com/Gustagua/lib-core.git` y `ref: vX.Y.Z`. La URL **se queda en GitHub** a propósito: es la única que ven todos los consumidores (Docker local, Actions de deploy y Codemagic); la forja corre en `localhost` y esos pipelines no la alcanzan. Las apps resuelven `gustagua_ui` por la misma vía (`https://github.com/Gustagua/lib-ui.git`, tag `vX.Y.Z`).
 
-GitHub es de solo lectura: **nadie empuja a mano** (ni personas ni agentes). Decisión (orquestador, 18/12/2026, por el precedente «Deploys» de Cristian en [docs-organizacion#2](http://localhost:3000/Gustagua/docs-organizacion/issues/2#issuecomment-2552); ver [docs-organizacion#10](http://localhost:3000/Gustagua/docs-organizacion/issues/10) y [ADR-004](https://github.com/Gustagua/docs-organizacion/blob/main/docs/decisiones/ADR-004-deploys-en-github-y-espejo-autenticado.md)): **los tags `vX.Y.Z` de `lib-core` y `lib-ui` se envían a GitHub en el momento**, como los tags de deploy, sin esperar al espejo semanal. El envío lo arma infra; hasta que esté andando, el tag llega con el espejo semanal. Orden para subir una lib:
+**En desarrollo y CI las libs se resuelven desde la copia local de la forja.** El servicio `flutter` de `compose.dev.yml` y el job de CI montan `/datos/gustagua-libs` en `/gustagua-libs` (solo lectura, sin tokens; la mantiene infra y se actualiza cada minuto) y apuntan `GIT_CONFIG_SYSTEM` a su `gitconfig`, que reescribe `https://github.com/Gustagua/lib-core` y `lib-ui` a esa copia. Los `pubspec.yaml` no cambian. En local se puede usar otra carpeta con `GUSTAGUA_LIBS=<ruta>`; si la carpeta no tiene el `gitconfig`, git va a GitHub.
+
+GitHub es de solo lectura: **nadie empuja a mano** (ni personas ni agentes), y **se actualiza recién al pasar a producción** (Cristian, 22/12/2026, [lib-ui#19](http://localhost:3000/Gustagua/lib-ui/issues/19)). Lo que compila sin la copia local (Codemagic y los deploys en Actions) sigue resolviendo contra GitHub, así que necesita los tags allá. Orden para subir una lib:
 
 1. Mergear el cambio en la lib (en la forja) y crear el tag `vX.Y.Z` (`lib-core` primero, después `lib-ui`).
-2. **Comprobar que el tag ya está en GitHub**: `git ls-remote --tags https://github.com/Gustagua/lib-core.git vX.Y.Z`. Si todavía no está, no subir el `ref`: esperar al envío inmediato (o, mientras infra no lo tenga andando, pedirle que lo corra).
-3. Recién entonces subir el `ref` en el `pubspec.yaml` del consumidor y correr `flutter pub get` en Docker. Con un `ref` que no está en GitHub, `pub get` falla en Docker y en deploy.
+2. Comprobar que el tag ya está en la copia local: `git -C /datos/gustagua-libs/lib-core.git tag -l vX.Y.Z`.
+3. Recién entonces subir el `ref` en el `pubspec.yaml` del consumidor y correr `flutter pub get` en Docker.
+4. Antes de un release que compile contra GitHub, comprobar que el tag está allá: `git ls-remote --tags https://github.com/Gustagua/lib-core.git vX.Y.Z`.
 
 En `lib-ui` el `pubspec.lock` no se versiona (es un paquete), así que no hay lock que actualizar. Si algún día la URL pasa a la forja, es una decisión de Cristian (deploys y espejo) y un cambio coordinado en todos los consumidores.
 
@@ -45,7 +48,7 @@ Las apps consumen `lib-ui` por git con tag (`ref: vX.Y.Z`), así que cada versi�
 1. En el PR del cambio, agregá la entrada en `CHANGELOG.md` (`## [X.Y.Z]`, con Agregado / Cambiado / Eliminado) y subí `version` en `pubspec.yaml`. `bin/check.sh` falla si la versión del pubspec no tiene su entrada.
 2. Mergeá a `develop` (el check de CI tiene que estar verde).
 3. Con `develop` ya mergeado, en el commit del merge: `git tag vX.Y.Z <sha>` y `git push origin vX.Y.Z`. El tag solo se crea cuando un issue lo pide (no se hace en cada PR); al tagear, el título de la entrada del changelog pasa de «pendiente de tag» a la fecha.
-4. Comprobá que el tag está en GitHub (ver «Libs compartidas») y subí el `ref` en las apps, en cascada: `lib-core` → `lib-ui` → apps. Un cambio acá no llega a una app hasta que se actualiza su `ref`. Si `lib-core` subió de versión, subí también el `ref` de `gustagua_core` en el `pubspec.yaml` de `lib-ui` antes de tagear.
+4. Comprobá que el tag está en la copia local (ver «Libs compartidas») y subí el `ref` en las apps, en cascada: `lib-core` → `lib-ui` → apps. Un cambio acá no llega a una app hasta que se actualiza su `ref`. Si `lib-core` subió de versión, subí también el `ref` de `gustagua_core` en el `pubspec.yaml` de `lib-ui` antes de tagear.
 
 ## Licencia
 

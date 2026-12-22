@@ -8,6 +8,11 @@ services:
     volumes:
       - .:/app
       - pub_cache:/pub-cache
+      # Copia local de lib-core y lib-ui (la mantiene infra); siempre de solo lectura.
+      - ${GUSTAGUA_LIBS:-/datos/gustagua-libs}:/gustagua-libs:ro
+    environment:
+      # insteadOf: las URL de GitHub de las libs se resuelven desde la copia local (README, «Libs compartidas»).
+      GIT_CONFIG_SYSTEM: /gustagua-libs/gitconfig
     working_dir: /app
 
 volumes:
