@@ -24,7 +24,7 @@ docker compose -f compose.dev.yml build            # solo cuando cambia dockerfi
 docker compose -f compose.dev.yml run --rm flutter ./bin/check.sh   # pub get + análisis + tests
 ```
 
-`bin/check.sh` reproduce el estado actual como línea base: 1 aviso `info` de análisis preexistente (`value` deprecado en `estado_chip.dart`) no frena el check; está anotado dentro del script. Skills de dominio y su procedencia: `.claude/skills/PROCEDENCIA.md`.
+`bin/check.sh` corre `flutter analyze` estricto sobre `lib/` y `test/` (cualquier aviso, también `info`, frena el check; reglas en `analysis_options.yaml`) y `flutter test`. No hay baseline tolerado. Skills de dominio y su procedencia: `.claude/skills/PROCEDENCIA.md`.
 
 ## Libs compartidas: de dónde se resuelven
 

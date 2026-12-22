@@ -14,8 +14,7 @@ grep -q "^FROM ghcr.io/cirruslabs/flutter:$V\$" dockerfile.dev || { echo "docker
 grep -qE "^  flutter: \">=$V <" pubspec.yaml || { echo "pubspec.yaml: environment.flutter no acorde a $V"; exit 1; }
 
 flutter pub get
-# BASELINE (2026-12-22): hay 1 aviso `info` preexistente (DropdownButtonFormField `value` deprecado,
-# usar `initialValue`, en lib/src/widgets/estado_chip.dart:64); no frena el check. Warnings y errores sí lo frenan.
-# Arreglarlo es otro issue; al arreglarlo, sacar --no-fatal-infos.
-flutter analyze --no-fatal-infos
+# Análisis estricto: cualquier aviso (info, warning o error) frena el check; no hay baseline tolerado.
+# Incluye lib/ y test/. Las reglas están en analysis_options.yaml.
+flutter analyze
 flutter test

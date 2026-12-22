@@ -1,4 +1,4 @@
-library gustagua_ui;
+library;
 
 // Theme
 export 'src/theme/theme.dart';

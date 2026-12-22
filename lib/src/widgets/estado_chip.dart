@@ -7,7 +7,6 @@ import '../theme/colors.dart';
 
 /// Widget para mostrar estados con diferentes representaciones visuales
 class EstadoChip extends StatelessWidget {
-
   const EstadoChip({
     super.key,
     this.estado,
@@ -55,13 +54,17 @@ class EstadoChip extends StatelessWidget {
 
   Widget _buildDropdown(BuildContext context) {
     return DropdownButtonFormField<int>(
+      // `initialValue` solo vale al crear el campo: la key lo recrea cuando el
+      // padre cambia `estado`, así sigue reflejando el valor externo como el
+      // antiguo `value`.
+      key: ValueKey<int?>(estado),
       decoration: InputDecoration(
         labelText: 'Estado *',
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(8),
         ),
       ),
-      value: estado,
+      initialValue: estado,
       hint: const Text('Seleccione el estado'),
       items: _labels
           .asMap()
@@ -84,7 +87,6 @@ class EstadoChip extends StatelessWidget {
 
 /// Widget selector de estado con chips seleccionables
 class EstadoSelector extends StatelessWidget {
-
   const EstadoSelector({
     super.key,
     this.estado,
