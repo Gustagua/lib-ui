@@ -17,7 +17,7 @@ Aquí vive **solo presentación**: temas, assets de marca y widgets sin reglas d
 
 ## Desarrollo (Docker)
 
-Todo corre en Docker; no hace falta Flutter en el host. La imagen (`lib-ui-dev:latest`) usa la misma versión de Flutter que `front-pileteria-pileteros-mobile` (3.35.7).
+Todo corre en Docker; no hace falta Flutter en el host. La imagen (`lib-ui-dev:latest`) usa la misma versión de Flutter que las apps (3.35.7). La fuente única es `.flutter-version`: `bin/check.sh` falla si no coincide con la imagen de `dockerfile.dev`, con `environment.flutter` de `pubspec.yaml` o con el Flutter instalado. Subir la versión es cambiar todo a la vez.
 
 ```sh
 docker compose -f compose.dev.yml build            # solo cuando cambia dockerfile.dev
