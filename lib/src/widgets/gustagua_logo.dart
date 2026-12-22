@@ -4,6 +4,8 @@
 
 import 'package:flutter/material.dart';
 
+import '../theme/colors.dart';
+
 /// Variantes del logo
 enum LogoVariant { full, mark }
 
@@ -13,7 +15,6 @@ enum LogoVariant { full, mark }
 /// - `full`: Logo completo con texto (logo_light.png / logo_dark.png)
 /// - `mark`: Solo el isotipo "g+" (mark_light.png / mark_dark.png)
 class GustaguaLogo extends StatelessWidget {
-
   const GustaguaLogo({
     super.key,
     this.variant = LogoVariant.full,
@@ -76,7 +77,7 @@ class GustaguaLogo extends StatelessWidget {
         width: size,
         height: size,
         decoration: BoxDecoration(
-          color: const Color(0xFF00ACC1), // brandTeal
+          color: GustaguaColors.primaryCyan,
           borderRadius: BorderRadius.circular(size * 0.2),
         ),
         child: Icon(
@@ -94,7 +95,7 @@ class GustaguaLogo extends StatelessWidget {
         Container(
           padding: EdgeInsets.all(size * 0.1),
           decoration: BoxDecoration(
-            color: const Color(0xFF00ACC1),
+            color: GustaguaColors.primaryCyan,
             borderRadius: BorderRadius.circular(size * 0.15),
           ),
           child: Icon(

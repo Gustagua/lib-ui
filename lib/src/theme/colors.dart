@@ -49,4 +49,7 @@ class GustaguaColors {
   // === High contrast ===
   static const Color highContrastLight = Colors.black;
   static const Color highContrastDark = Colors.white;
+
+  /// Secundario del tema de alto contraste claro (cian muy oscuro sobre blanco).
+  static const Color highContrastSecondary = Color(0xFF004D5C);
 }

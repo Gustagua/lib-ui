@@ -163,7 +163,7 @@ class GustaguaTheme {
           onSurface: Colors.black,
           primary: Colors.black,
           onPrimary: Colors.white,
-          secondary: const Color(0xFF004D5C),
+          secondary: GustaguaColors.highContrastSecondary,
           outline: Colors.black54,
         ),
         appBarTheme: const AppBarTheme(
