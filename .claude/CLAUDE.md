@@ -9,4 +9,4 @@ Kit de UI compartido de Gustagua (paquete Flutter `gustagua_ui`): temas, colores
   `docker compose -f compose.dev.yml run --rm flutter ./bin/check.sh`
   Con la cola de la PC: `docker-slot.sh lib-ui -- docker compose -f compose.dev.yml run --rm flutter ./bin/check.sh`. No uses `--build` salvo que cambies `dockerfile.dev`.
 - **Skills de dominio** (Dart/Flutter oficiales) y su procedencia: `.claude/skills/PROCEDENCIA.md`.
-- Ramas: `feature/*` → `develop` → `staging` → `production`. Sin CI: el check corre local en Docker.
+- Ramas: `feature/*` → `develop` → `staging` → `production`. CI de PR en Forgejo (`.forgejo/workflows/ci.yml`, check `ci / check (pull_request)`, el mismo `bin/check.sh`). Release: CHANGELOG + tag (README, «Releases»).

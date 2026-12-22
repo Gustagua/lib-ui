@@ -24,7 +24,7 @@ docker compose -f compose.dev.yml build            # solo cuando cambia dockerfi
 docker compose -f compose.dev.yml run --rm flutter ./bin/check.sh   # pub get + análisis + tests
 ```
 
-`bin/check.sh` corre `flutter analyze` estricto sobre `lib/` y `test/` (cualquier aviso, también `info`, frena el check; reglas en `analysis_options.yaml`) y `flutter test`. No hay baseline tolerado. Skills de dominio y su procedencia: `.claude/skills/PROCEDENCIA.md`.
+`bin/check.sh` corre `flutter analyze` estricto sobre `lib/` y `test/` (cualquier aviso, también `info`, frena el check; reglas en `analysis_options.yaml`) y `flutter test`. No hay baseline tolerado. En cada PR a `develop`, `staging` y `production` corre el mismo `bin/check.sh` en CI (`.forgejo/workflows/ci.yml`, check `ci / check (pull_request)`). Skills de dominio y su procedencia: `.claude/skills/PROCEDENCIA.md`.
 
 ## Libs compartidas: de dónde se resuelven
 
@@ -37,6 +37,15 @@ GitHub es de solo lectura: **nadie empuja a mano** (ni personas ni agentes). Dec
 3. Recién entonces subir el `ref` en el `pubspec.yaml` del consumidor y correr `flutter pub get` en Docker. Con un `ref` que no está en GitHub, `pub get` falla en Docker y en deploy.
 
 En `lib-ui` el `pubspec.lock` no se versiona (es un paquete), así que no hay lock que actualizar. Si algún día la URL pasa a la forja, es una decisión de Cristian (deploys y espejo) y un cambio coordinado en todos los consumidores.
+
+## Releases
+
+Las apps consumen `lib-ui` por git con tag (`ref: vX.Y.Z`), así que cada versión que llega a una app es un tag. Semver: antes de `1.0.0`, un cambio incompatible sube la menor (`0.x.0`) y uno compatible, el parche; desde `1.0.0`, la mayor.
+
+1. En el PR del cambio, agregá la entrada en `CHANGELOG.md` (`## [X.Y.Z]`, con Agregado / Cambiado / Eliminado) y subí `version` en `pubspec.yaml`. `bin/check.sh` falla si la versión del pubspec no tiene su entrada.
+2. Mergeá a `develop` (el check de CI tiene que estar verde).
+3. Con `develop` ya mergeado, en el commit del merge: `git tag vX.Y.Z <sha>` y `git push origin vX.Y.Z`. El tag solo se crea cuando un issue lo pide (no se hace en cada PR); al tagear, el título de la entrada del changelog pasa de «pendiente de tag» a la fecha.
+4. Comprobá que el tag está en GitHub (ver «Libs compartidas») y subí el `ref` en las apps, en cascada: `lib-core` → `lib-ui` → apps. Un cambio acá no llega a una app hasta que se actualiza su `ref`. Si `lib-core` subió de versión, subí también el `ref` de `gustagua_core` en el `pubspec.yaml` de `lib-ui` antes de tagear.
 
 ## Licencia
 
