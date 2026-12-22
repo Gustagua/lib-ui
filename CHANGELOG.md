@@ -5,7 +5,7 @@ Formato [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y versionado
 versión menor (`0.x.0`); desde `1.0.0`, la mayor. Cada versión publicada tiene su tag `vX.Y.Z`
 (proceso en el README, «Releases»).
 
-## [0.2.0] - pendiente de tag
+## [0.2.0] - 2026-12-22
 
 ### Agregado
 - Tokens `GustaguaColors.primaryTextCyan` y `GustaguaColors.highContrastSecondary` (PR #11 y #12).
