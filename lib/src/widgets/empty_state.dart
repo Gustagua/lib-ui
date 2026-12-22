@@ -6,7 +6,6 @@ import 'package:flutter/material.dart';
 
 /// Widget para mostrar estados vacíos con ícono, mensaje y acción opcional
 class EmptyState extends StatelessWidget {
-
   const EmptyState({
     super.key,
     required this.icon,
@@ -81,7 +80,8 @@ class EmptyState extends StatelessWidget {
               Text(
                 subtitle!,
                 style: theme.textTheme.bodyMedium?.copyWith(
-                  color: theme.colorScheme.onSurface.withValues(alpha: 0.5),
+                  // alpha 0.65: con 0.5 el gris quedaba en 4,0:1 sobre blanco (< AA 4,5:1).
+                  color: theme.colorScheme.onSurface.withValues(alpha: 0.65),
                 ),
                 textAlign: TextAlign.center,
               ),

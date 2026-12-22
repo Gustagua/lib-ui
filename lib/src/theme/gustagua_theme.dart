@@ -8,7 +8,13 @@ import 'colors.dart';
 import 'spacing.dart';
 
 /// Modos de tema disponibles
-enum GustaguaThemeMode { light, dark, highContrastLight, highContrastDark, auto }
+enum GustaguaThemeMode {
+  light,
+  dark,
+  highContrastLight,
+  highContrastDark,
+  auto
+}
 
 /// Clase principal del sistema de temas Gustagua
 class GustaguaTheme {
@@ -54,6 +60,12 @@ class GustaguaTheme {
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(GustaguaRadius.sm),
             ),
+          ),
+        ),
+        // Botones de texto (diálogos, bottom sheets): contraste AA sobre sus fondos.
+        textButtonTheme: TextButtonThemeData(
+          style: TextButton.styleFrom(
+            foregroundColor: GustaguaColors.primaryTextCyan,
           ),
         ),
         inputDecorationTheme: InputDecorationTheme(
@@ -132,8 +144,8 @@ class GustaguaTheme {
           ),
           focusedBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(GustaguaRadius.sm),
-            borderSide: const BorderSide(
-                color: GustaguaColors.primaryCyan, width: 2),
+            borderSide:
+                const BorderSide(color: GustaguaColors.primaryCyan, width: 2),
           ),
         ),
       );
@@ -200,10 +212,12 @@ class GustaguaTheme {
           ),
         ),
         textTheme: const TextTheme(
-          bodyLarge: TextStyle(color: Colors.black, fontWeight: FontWeight.w500),
+          bodyLarge:
+              TextStyle(color: Colors.black, fontWeight: FontWeight.w500),
           bodyMedium:
               TextStyle(color: Colors.black, fontWeight: FontWeight.w500),
-          titleLarge: TextStyle(color: Colors.black, fontWeight: FontWeight.bold),
+          titleLarge:
+              TextStyle(color: Colors.black, fontWeight: FontWeight.bold),
         ),
       );
 
@@ -253,10 +267,12 @@ class GustaguaTheme {
           ),
         ),
         textTheme: const TextTheme(
-          bodyLarge: TextStyle(color: Colors.white, fontWeight: FontWeight.w500),
+          bodyLarge:
+              TextStyle(color: Colors.white, fontWeight: FontWeight.w500),
           bodyMedium:
               TextStyle(color: Colors.white, fontWeight: FontWeight.w500),
-          titleLarge: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+          titleLarge:
+              TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
         ),
       );
 
