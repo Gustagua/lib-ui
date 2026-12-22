@@ -23,7 +23,9 @@ versión menor (`0.x.0`); desde `1.0.0`, la mayor. Cada versión publicada tiene
 - Los colores de texto de botones de texto y el secundario de alto contraste salen de
   `GustaguaColors`, no de `Color(0x…)` sueltos (PR #12).
 - `EstadoChip` (dropdown) usa `initialValue` en lugar de `value`, deprecado, y sigue el cambio de estado del padre.
-- `gustagua_core` sigue en `ref: v0.0.1`: subirlo a `v0.2.0` espera a que ese tag llegue a GitHub (README, «Releases»).
+- `gustagua_core` sube de `ref: v0.0.1` a `v0.3.0` (lib-ui#15). Las apps reciben con él `LoggerPort`,
+  `TaskSchedule` y `supabase_flutter` `^2.13.0`; `EnvironmentConfig.serviceRoleKey` ya no existe (ver
+  el changelog de `lib-core`).
 
 ## [0.1.0]
 
