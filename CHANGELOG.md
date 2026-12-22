@@ -1,0 +1,30 @@
+# Changelog
+
+Formato [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y versionado semántico
+([semver](https://semver.org/lang/es/)). Antes de `1.0.0`, un cambio incompatible sube la
+versión menor (`0.x.0`); desde `1.0.0`, la mayor. Cada versión publicada tiene su tag `vX.Y.Z`
+(proceso en el README, «Releases»).
+
+## [0.2.0] - pendiente de tag
+
+### Agregado
+- Tokens `GustaguaColors.primaryTextCyan` y `GustaguaColors.highContrastSecondary` (PR #11 y #12).
+- Tests de widgets básicos: `EmptyState`, `LoadingIndicator`, `LoadingOverlay`, `AdaptiveButton` y
+  `AdaptiveCard`; además de los de `EstadoChip`, contraste AA y colores sin hardcodear (issue #4).
+- CI de PR en Forgejo Actions (`.forgejo/workflows/ci.yml`, check `ci / check (pull_request)`), que corre `bin/check.sh`.
+- Docker de desarrollo (`dockerfile.dev`, `compose.dev.yml`) y `bin/check.sh`, que también valida que
+  la versión del `pubspec.yaml` tenga su entrada en este archivo (PR #7).
+
+### Cambiado
+- Flutter fijado en 3.35.7 (`.flutter-version`) (PR #10).
+- Check estricto: `flutter analyze` sin avisos tolerados, `flutter_lints` 6 y las reglas
+  `unawaited_futures` y `use_build_context_synchronously` (PR #13).
+- Contraste AA: el subtítulo de `EmptyState` y los `TextButton` del tema claro (PR #11).
+- Los colores de texto de botones de texto y el secundario de alto contraste salen de
+  `GustaguaColors`, no de `Color(0x…)` sueltos (PR #12).
+- `EstadoChip` (dropdown) usa `initialValue` en lugar de `value`, deprecado, y sigue el cambio de estado del padre.
+- `gustagua_core` sigue en `ref: v0.0.1`: subirlo a `v0.2.0` espera a que ese tag llegue a GitHub (README, «Releases»).
+
+## [0.1.0]
+
+- Versión inicial migrada desde el monorepo (`packages/ui`).
