@@ -5,6 +5,14 @@ Formato [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y versionado
 versión menor (`0.x.0`); desde `1.0.0`, la mayor. Cada versión publicada tiene su tag `vX.Y.Z`
 (proceso en el README, «Releases»).
 
+## [0.3.0] - pendiente de tag
+
+### Cambiado
+- `gustagua_core` sube de `ref: v0.3.0` a `v0.4.0` (lib-ui#21). Las apps reciben con él `argentinaDay`
+  (día de calendario en hora de Argentina), y `TaskSchedule.fromTareaPiscina` pasa a tomar ese día de la
+  última ejecución (ver el changelog de `lib-core`).
+- En desarrollo y CI las libs se resuelven desde la copia local de la forja (PR #20).
+
 ## [0.2.0] - 2026-12-22
 
 ### Agregado
