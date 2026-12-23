@@ -1,6 +1,6 @@
 name: gustagua_ui
 description: Design System y componentes UI compartidos de Gustagua
-version: 0.2.0
+version: 0.3.0
 publish_to: none
 
 environment:
@@ -10,12 +10,12 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  # Libs por git en GitHub (lo que alcanzan Docker, Actions y Codemagic). El tag nuevo debe estar en GitHub
-  # antes de subir el ref (ver README, «Libs compartidas»).
+  # Libs por git con URL de GitHub (lo que alcanzan Actions y Codemagic); Docker y CI la resuelven desde la
+  # copia local de la forja, donde tiene que estar el tag antes de subir el ref (ver README, «Libs compartidas»).
   gustagua_core:
     git:
       url: https://github.com/Gustagua/lib-core.git
-      ref: v0.3.0
+      ref: v0.4.0
 
 dev_dependencies:
   flutter_test:
